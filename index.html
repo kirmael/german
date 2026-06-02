@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlashCards</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-glow"></div>
+
+    <div class="container">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="card">
+
+            <div class="logo">
+                📚 FlashCards
+            </div>
+
+            <h1>Вивчайте слова легко</h1>
+
+            <p class="subtitle">
+                Перекладайте слова та перевіряйте свої знання наприкінці тесту.
+            </p>
+
+            <select id="language-set">
+                <option value="uk-de">Українська → Німецька</option>
+            
+            </select>
+
+            <button id="start-btn" class="primary-btn">
+                Почати тест
+            </button>
+
+        </div>
+
+        <!-- TEST SCREEN -->
+        <div id="test-screen" class="card hidden">
+
+            <div class="progress-wrapper">
+                <div id="progress-bar"></div>
+            </div>
+
+            <p id="progress-text">0 / 50</p>
+
+            <div class="flashcard">
+
+                <span class="label">
+                    Перекладіть слово
+                </span>
+
+                <h2 id="word"></h2>
+
+            </div>
+
+            <input
+                type="text"
+                id="answer"
+                placeholder="Введіть переклад..."
+                autocomplete="off"
+            >
+
+            <button id="next-btn" class="primary-btn">
+                Далі →
+            </button>
+
+        </div>
+
+        <!-- RESULTS SCREEN -->
+        <div id="result-screen" class="card hidden">
+
+            <h2 id="score"></h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Слово</th>
+                        <th>Ваша відповідь</th>
+                        <th>Правильна відповідь</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+
+                <tbody id="results-body"></tbody>
+
+            </table>
+
+            <button
+                onclick="location.reload()"
+                class="primary-btn restart-btn"
+            >
+                Почати заново
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
